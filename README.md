@@ -13,7 +13,6 @@ This pipeline automates the processing of multi-modal data for ML/DL tasks, feat
 
 ## Architecture
 
-![Screenshot of a comment on a GitHub issue showing an image, added in the Markdown, of an Octocat smiling and raising a tentacle.](https://myoctocat.com/assets/images/base-octocat.svg)
 ![alt text](assets/architecture_diagram.png)
 
 ## Project Structure
