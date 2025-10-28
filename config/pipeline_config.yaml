@@ -1,0 +1,88 @@
+aws:
+  region: us-east-1
+  source_bucket: raw-data-bucket
+  destination_bucket: processed-data-bucket
+  log_bucket: pipeline-logs-bucket
+
+image_processing:
+  target_size: [224, 224]
+  normalization: true
+  color_mode: RGB
+  supported_formats:
+    - .jpg
+    - .jpeg
+    - .png
+    - .bmp
+  transformations:
+    - resize
+    - normalize
+    - convert_color_space
+
+audio_processing:
+  target_sr: 22050
+  duration: 5.0
+  normalize: true
+  remove_silence: true
+  extract_features: false
+  supported_formats:
+    - .wav
+    - .mp3
+    - .flac
+    - .m4a
+    - .aac
+  transformations:
+    - resample
+    - trim_pad
+    - normalize
+    - remove_silence
+
+video_processing:
+  target_resolution: [224, 224]
+  target_fps: 30
+  duration: 10.0
+  extract_audio: true
+  extract_frames: true
+  frame_sampling: 1
+  max_duration: 300  # 5 minutes maximum
+  supported_formats:
+    - .mp4
+    - .avi
+    - .mov
+    - .mkv
+    - .flv
+    - .webm
+  transformations:
+    - resize
+    - adjust_fps
+    - trim
+    - extract_frames
+    - extract_audio
+
+pipeline:
+  batch_size: 50
+  max_workers: 4
+  retry_attempts: 3
+  retry_delay: 5
+  data_types:
+    - image
+    - audio
+    - video
+  memory_threshold_gb: 8.0
+  max_file_size_gb: 2.0
+  cost_threshold_per_file: 1.0
+
+monitoring:
+  cloudwatch_namespace: "DataProcessingPipeline"
+  send_metrics: true
+  metrics_interval: 300  # 5 minutes
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  local_log_path: /var/log/data_pipeline
+  structured_logging: true
+
+security:
+  validate_s3_encryption: true
+  sanitize_filenames: true
+  max_filename_length: 255

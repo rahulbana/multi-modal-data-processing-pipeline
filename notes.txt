@@ -1,0 +1,15 @@
+# Run with pre-flight checks (recommended)
+python run_pipeline.py
+
+# Process specific data types
+python run_pipeline.py --data-types image video
+
+# Skip pre-flight checks (use with caution)
+python run_pipeline.py --skip-preflight
+
+# Upload logs only
+python run_pipeline.py --upload-logs
+
+# Setup environment first
+chmod +x scripts/setup_environment.sh
+./scripts/setup_environment.sh

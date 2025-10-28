@@ -1,0 +1,75 @@
+Alarms:
+  - AlarmName: "DataPipeline-High-Error-Rate"
+    AlarmDescription: "Triggered when pipeline error rate exceeds 10%"
+    MetricName: "SuccessRate"
+    Namespace: "DataProcessingPipeline"
+    Statistic: "Average"
+    Dimensions:
+      - Name: "Pipeline"
+        Value: "DataProcessing"
+    Period: 300
+    EvaluationPeriods: 2
+    Threshold: 90.0
+    ComparisonOperator: "LessThanThreshold"
+    AlarmActions:
+      - "arn:aws:sns:us-east-1:123456789012:pipeline-alerts"
+
+  - AlarmName: "DataPipeline-High-Failure-Count"
+    AlarmDescription: "Triggered when pipeline failures exceed threshold"
+    MetricName: "FilesFailed"
+    Namespace: "DataProcessingPipeline"
+    Statistic: "Sum"
+    Dimensions:
+      - Name: "Pipeline"
+        Value: "DataProcessing"
+    Period: 300
+    EvaluationPeriods: 1
+    Threshold: 50.0
+    ComparisonOperator: "GreaterThanThreshold"
+    AlarmActions:
+      - "arn:aws:sns:us-east-1:123456789012:pipeline-alerts"
+
+  - AlarmName: "DataPipeline-Low-Processing-Rate"
+    AlarmDescription: "Triggered when processing rate drops below threshold"
+    MetricName: "FilesProcessed"
+    Namespace: "DataProcessingPipeline"
+    Statistic: "Sum"
+    Dimensions:
+      - Name: "Pipeline"
+        Value: "DataProcessing"
+    Period: 600
+    EvaluationPeriods: 2
+    Threshold: 10.0
+    ComparisonOperator: "LessThanThreshold"
+    AlarmActions:
+      - "arn:aws:sns:us-east-1:123456789012:pipeline-alerts"
+
+  - AlarmName: "EC2-High-Memory-Usage"
+    AlarmDescription: "Triggered when EC2 memory usage exceeds 85%"
+    MetricName: "MemoryUsage"
+    Namespace: "DataProcessingPipeline"
+    Statistic: "Average"
+    Dimensions:
+      - Name: "Resource"
+        Value: "Memory"
+    Period: 300
+    EvaluationPeriods: 2
+    Threshold: 85.0
+    ComparisonOperator: "GreaterThanThreshold"
+    AlarmActions:
+      - "arn:aws:sns:us-east-1:123456789012:pipeline-alerts"
+
+  - AlarmName: "EC2-High-CPU-Usage"
+    AlarmDescription: "Triggered when EC2 CPU usage exceeds 90%"
+    MetricName: "CPUUsage"
+    Namespace: "DataProcessingPipeline"
+    Statistic: "Average"
+    Dimensions:
+      - Name: "Resource"
+        Value: "CPU"
+    Period: 300
+    EvaluationPeriods: 2
+    Threshold: 90.0
+    ComparisonOperator: "GreaterThanThreshold"
+    AlarmActions:
+      - "arn:aws:sns:us-east-1:123456789012:pipeline-alerts"
